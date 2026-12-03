@@ -10,33 +10,116 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AideRouteImport } from './routes/aide'
+import { Route as AssociationRouteImport } from './routes/association'
+import { Route as DroitsProtectionRouteImport } from './routes/droits-protection'
+import { Route as HackathonRouteImport } from './routes/hackathon'
+import { Route as PreventionAccompagnementRouteImport } from './routes/prevention-accompagnement'
+import { Route as ViolencesRouteImport } from './routes/violences'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AideRoute = AideRouteImport.update({
+  id: '/aide',
+  path: '/aide',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AssociationRoute = AssociationRouteImport.update({
+  id: '/association',
+  path: '/association',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DroitsProtectionRoute = DroitsProtectionRouteImport.update({
+  id: '/droits-protection',
+  path: '/droits-protection',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HackathonRoute = HackathonRouteImport.update({
+  id: '/hackathon',
+  path: '/hackathon',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PreventionAccompagnementRoute =
+  PreventionAccompagnementRouteImport.update({
+    id: '/prevention-accompagnement',
+    path: '/prevention-accompagnement',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ViolencesRoute = ViolencesRouteImport.update({
+  id: '/violences',
+  path: '/violences',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/aide': typeof AideRoute
+  '/association': typeof AssociationRoute
+  '/droits-protection': typeof DroitsProtectionRoute
+  '/hackathon': typeof HackathonRoute
+  '/prevention-accompagnement': typeof PreventionAccompagnementRoute
+  '/violences': typeof ViolencesRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/aide': typeof AideRoute
+  '/association': typeof AssociationRoute
+  '/droits-protection': typeof DroitsProtectionRoute
+  '/hackathon': typeof HackathonRoute
+  '/prevention-accompagnement': typeof PreventionAccompagnementRoute
+  '/violences': typeof ViolencesRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/aide': typeof AideRoute
+  '/association': typeof AssociationRoute
+  '/droits-protection': typeof DroitsProtectionRoute
+  '/hackathon': typeof HackathonRoute
+  '/prevention-accompagnement': typeof PreventionAccompagnementRoute
+  '/violences': typeof ViolencesRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/aide'
+    | '/association'
+    | '/droits-protection'
+    | '/hackathon'
+    | '/prevention-accompagnement'
+    | '/violences'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/aide'
+    | '/association'
+    | '/droits-protection'
+    | '/hackathon'
+    | '/prevention-accompagnement'
+    | '/violences'
+  id:
+    | '__root__'
+    | '/'
+    | '/aide'
+    | '/association'
+    | '/droits-protection'
+    | '/hackathon'
+    | '/prevention-accompagnement'
+    | '/violences'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AideRoute: typeof AideRoute
+  AssociationRoute: typeof AssociationRoute
+  DroitsProtectionRoute: typeof DroitsProtectionRoute
+  HackathonRoute: typeof HackathonRoute
+  PreventionAccompagnementRoute: typeof PreventionAccompagnementRoute
+  ViolencesRoute: typeof ViolencesRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +131,59 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/aide': {
+      id: '/aide'
+      path: '/aide'
+      fullPath: '/aide'
+      preLoaderRoute: typeof AideRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/association': {
+      id: '/association'
+      path: '/association'
+      fullPath: '/association'
+      preLoaderRoute: typeof AssociationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/droits-protection': {
+      id: '/droits-protection'
+      path: '/droits-protection'
+      fullPath: '/droits-protection'
+      preLoaderRoute: typeof DroitsProtectionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hackathon': {
+      id: '/hackathon'
+      path: '/hackathon'
+      fullPath: '/hackathon'
+      preLoaderRoute: typeof HackathonRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/prevention-accompagnement': {
+      id: '/prevention-accompagnement'
+      path: '/prevention-accompagnement'
+      fullPath: '/prevention-accompagnement'
+      preLoaderRoute: typeof PreventionAccompagnementRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/violences': {
+      id: '/violences'
+      path: '/violences'
+      fullPath: '/violences'
+      preLoaderRoute: typeof ViolencesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AideRoute: AideRoute,
+  AssociationRoute: AssociationRoute,
+  DroitsProtectionRoute: DroitsProtectionRoute,
+  HackathonRoute: HackathonRoute,
+  PreventionAccompagnementRoute: PreventionAccompagnementRoute,
+  ViolencesRoute: ViolencesRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

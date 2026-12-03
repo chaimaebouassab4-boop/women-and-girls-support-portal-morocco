@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+Keep public content in separate file-based routes and share a locale-aware presentation shell; the `lang` search parameter preserves Arabic or French navigation without accounts or a backend.
