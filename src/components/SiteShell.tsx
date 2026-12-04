@@ -1,6 +1,6 @@
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpLeft, HeartHandshake, ShieldCheck } from "lucide-react";
+import { ArrowRight, ArrowUpLeft, HeartHandshake, Menu, X } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -10,6 +10,7 @@ import {
   type PageKey,
   type PagePath,
 } from "@/lib/site-content";
+import compactLogo from "@/assets/logo association.jpeg";
 
 type SiteShellProps = {
   active: PageKey;
@@ -32,6 +33,7 @@ export function SiteShell({ active, lang, path, children }: SiteShellProps) {
   const text = interfaceText[lang];
   const direction = lang === "ar" ? "rtl" : "ltr";
   const Arrow = lang === "ar" ? ArrowUpLeft : ArrowRight;
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -50,12 +52,8 @@ export function SiteShell({ active, lang, path, children }: SiteShellProps) {
               to={pagePaths.home}
               search={{ lang }}
               className="brand-link"
-              aria-label={text.navigation.home}
             >
-              <span className="brand-mark" aria-hidden="true">
-                <ShieldCheck size={21} />
-              </span>
-              <span className="brand-name">{text.shortBrand}</span>
+              <img className="brand-mark" src={compactLogo} alt="AJASS" />
             </Link>
             <div className="site-header__tools">
               <nav className="language-switch" aria-label={text.language}>
@@ -66,6 +64,7 @@ export function SiteShell({ active, lang, path, children }: SiteShellProps) {
                   aria-current={lang === "ar" ? "true" : undefined}
                   lang="ar"
                   dir="rtl"
+                  onClick={() => setMenuOpen(false)}
                 >
                   العربية
                 </Link>
@@ -76,6 +75,7 @@ export function SiteShell({ active, lang, path, children }: SiteShellProps) {
                   aria-current={lang === "fr" ? "true" : undefined}
                   lang="fr"
                   dir="ltr"
+                  onClick={() => setMenuOpen(false)}
                 >
                   Français
                 </Link>
@@ -86,9 +86,24 @@ export function SiteShell({ active, lang, path, children }: SiteShellProps) {
                   {text.help}
                 </Link>
               </Button>
+              <button
+                type="button"
+                className="menu-toggle"
+                aria-expanded={menuOpen}
+                aria-controls="site-navigation"
+                aria-label={menuOpen ? text.closeMenu : text.openMenu}
+                onClick={() => setMenuOpen((open) => !open)}
+              >
+                {menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+              </button>
             </div>
           </div>
-          <nav className="site-nav" aria-label={text.navLabel}>
+          <nav
+            className="site-nav"
+            id="site-navigation"
+            aria-label={text.navLabel}
+            data-open={menuOpen}
+          >
             <div className="nav-list">
               {navigationItems.map((item) => (
                 <Link
@@ -97,6 +112,7 @@ export function SiteShell({ active, lang, path, children }: SiteShellProps) {
                   search={{ lang }}
                   className="nav-link"
                   aria-current={active === item ? "page" : undefined}
+                  onClick={() => setMenuOpen(false)}
                 >
                   {text.navigation[item]}
                 </Link>
@@ -110,7 +126,11 @@ export function SiteShell({ active, lang, path, children }: SiteShellProps) {
 
       <footer className="site-footer">
         <div className="site-footer__inner">
-          <p>{text.mission}</p>
+          <div className="site-footer__identity">
+            <strong>AJASS</strong>
+            <span>{text.associationName}</span>
+            <p>{text.mission}</p>
+          </div>
           <nav className="site-footer__links" aria-label={text.footerLabel}>
             <Link to={pagePaths.about} search={{ lang }}>
               {text.navigation.about}
@@ -123,15 +143,6 @@ export function SiteShell({ active, lang, path, children }: SiteShellProps) {
         </div>
       </footer>
 
-      <div className="mobile-help">
-        <Button asChild size="lg">
-          <Link to={pagePaths.help} search={{ lang }}>
-            <HeartHandshake aria-hidden="true" />
-            {text.help}
-            <Arrow aria-hidden="true" />
-          </Link>
-        </Button>
-      </div>
     </div>
   );
 }

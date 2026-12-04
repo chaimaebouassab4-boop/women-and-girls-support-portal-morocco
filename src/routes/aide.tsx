@@ -5,7 +5,7 @@ import { getRouteHead, pagePaths, validateLocaleSearch } from "@/lib/site-conten
 
 export const Route = createFileRoute("/aide")({
   validateSearch: validateLocaleSearch,
-  head: ({ search }) => getRouteHead("help", search.lang),
+  head: ({ match }) => getRouteHead("help", match.search.lang),
   component: HelpRoute,
 });
 

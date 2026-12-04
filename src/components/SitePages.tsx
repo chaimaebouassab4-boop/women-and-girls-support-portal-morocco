@@ -38,6 +38,7 @@ import {
   type PageKey,
 } from "@/lib/site-content";
 import solidarityPhoto from "@/assets/solidarity-support.png";
+import fullAssociationLogo from "@/assets/association.jpeg";
 import { Link } from "@tanstack/react-router";
 
 type Localized = { ar: string; fr: string };
@@ -112,23 +113,11 @@ function PageLink({
 export function HomePage({ lang }: { lang: Locale }) {
   const text = interfaceText[lang];
   const Arrow = lang === "ar" ? ArrowLeft : ArrowRight;
-  const description = text.mission;
 
   return (
     <>
       <div className="page-container page-container--home">
         <section className="home-hero" aria-labelledby="home-title">
-          <figure className="home-hero__scene">
-            <img
-              className="home-hero__image"
-              src={solidarityPhoto}
-              alt={value(lang, {
-                ar: "نساء مغربيات يتحادثن في أجواء هادئة ومساندة.",
-                fr: "Des femmes marocaines échangent dans un cadre calme et solidaire.",
-              })}
-              fetchPriority="high"
-            />
-          </figure>
           <div className="home-hero__copy">
             <div className="home-hero__content">
               <p className="eyebrow">{text.shortBrand}</p>
@@ -141,11 +130,22 @@ export function HomePage({ lang }: { lang: Locale }) {
                 </PageLink>
                 <PageLink lang={lang} page="violence" variant="outline" size="lg">
                   <BookOpenCheck aria-hidden="true" />
-                  {lang === "ar" ? "التعرّف على أشكال العنف" : "Comprendre les violences"}
+                  {lang === "ar" ? "فهم العنف" : "Comprendre les violences"}
                 </PageLink>
               </div>
             </div>
           </div>
+          <figure className="home-hero__scene">
+            <img
+              className="home-hero__image"
+              src={solidarityPhoto}
+              alt={value(lang, {
+                ar: "نساء مغربيات يتحادثن في أجواء هادئة ومساندة.",
+                fr: "Des femmes marocaines échangent dans un cadre calme et solidaire.",
+              })}
+              fetchPriority="high"
+            />
+          </figure>
         </section>
       </div>
 
@@ -510,10 +510,12 @@ export function HackathonPage({ lang }: { lang: Locale }) {
         eyebrow={value(lang, { ar: "فكرة المشروع", fr: "Présentation du projet" })}
         title={value(lang, hackathonContent.title)}
         description={value(lang, {
-          ar: "مبادرة رقمية تهدف إلى تقريب المعلومة والموارد الرسمية من النساء والفتيات في المغرب.",
-          fr: "Une initiative numérique pour rapprocher l’information et les ressources officielles des femmes et des filles au Maroc.",
+          ar: "مشروع تحمله جمعية الشباب للأعمال الاجتماعية والصحية، ويهدف إلى تقريب المعلومة والموارد الرسمية من النساء والفتيات في المغرب.",
+          fr: "Un projet porté par l’AJASS pour rapprocher l’information et les ressources officielles des femmes et des filles au Maroc.",
         })}
       />
+
+      <p className="hackathon-carrier"><strong>AJASS</strong> · {value(lang, associationConfig.officialName)}</p>
 
       <section className="content-section hackathon-layout">
         {[hackathonContent.problem, hackathonContent.solution, hackathonContent.impact].map((item) => (
@@ -581,10 +583,24 @@ export function AssociationPage({ lang }: { lang: Locale }) {
           })}
         />
 
+        <section className="association-identity" aria-label="AJASS">
+          <img
+            src={fullAssociationLogo}
+            alt="AJASS — Association des jeunes pour les actions sociales et sanitaires — جمعية الشباب للأعمال الاجتماعية والصحية"
+          />
+          <div>
+            <h2>AJASS</h2>
+            <p>{value(lang, {
+              ar: "جمعية الشباب للأعمال الاجتماعية والصحية. تندرج هذه المبادرة حول مكافحة العنف ضد النساء والفتيات ضمن مجالات عمل الجمعية الاجتماعية والصحية الأوسع.",
+              fr: "L’Association des jeunes pour les actions sociales et sanitaires. Cette initiative consacrée à la lutte contre les violences faites aux femmes et aux filles s’inscrit dans le cadre plus large des actions sociales et sanitaires de l’association.",
+            })}</p>
+          </div>
+        </section>
+
         <section className="content-section">
           <SectionHeading
             title={value(lang, { ar: "رسالتنا", fr: "Notre mission" })}
-            description={value(lang, interfaceText[lang].mission)}
+            description={interfaceText[lang].mission}
           />
           <div className="axis-grid">
             {associationConfig.axes.map((axis) => (

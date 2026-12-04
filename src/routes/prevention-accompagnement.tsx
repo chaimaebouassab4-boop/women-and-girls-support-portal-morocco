@@ -5,7 +5,7 @@ import { getRouteHead, pagePaths, validateLocaleSearch } from "@/lib/site-conten
 
 export const Route = createFileRoute("/prevention-accompagnement")({
   validateSearch: validateLocaleSearch,
-  head: ({ search }) => getRouteHead("prevention", search.lang),
+  head: ({ match }) => getRouteHead("prevention", match.search.lang),
   component: PreventionRoute,
 });
 

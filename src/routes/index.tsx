@@ -5,7 +5,7 @@ import { getRouteHead, pagePaths, validateLocaleSearch } from "@/lib/site-conten
 
 export const Route = createFileRoute("/")({
   validateSearch: validateLocaleSearch,
-  head: ({ search }) => getRouteHead("home", search.lang),
+  head: ({ match }) => getRouteHead("home", match.search.lang),
   component: Index,
 });
 

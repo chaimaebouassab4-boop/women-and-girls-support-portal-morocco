@@ -19,18 +19,21 @@ export function validateLocaleSearch(search: Record<string, unknown>) {
 
 export const interfaceText = {
   ar: {
-    shortBrand: "دليل الحقوق والدعم",
+    shortBrand: "AJASS",
+    associationName: "جمعية الشباب للأعمال الاجتماعية والصحية",
     skip: "انتقل إلى المحتوى",
     language: "لغة الموقع",
     navLabel: "التنقل الرئيسي",
     footerLabel: "روابط الصفحات",
     help: "طلب المساعدة",
+    openMenu: "فتح القائمة",
+    closeMenu: "إغلاق القائمة",
     source: "المصدر الرسمي",
     readMore: "اقرأ المزيد",
     directions: "الاتجاه إلى الخدمة",
     call: "اتصال",
     explore: "اكتشفي المزيد",
-    mission: "التوعية بالحقوق، والوقاية من العنف، وتسهيل الوصول إلى التوجيه والدعم.",
+    mission: "مبادرة من جمعية الشباب للأعمال الاجتماعية والصحية للتوعية بالعنف ضد النساء والفتيات في المغرب وتيسير الوصول إلى موارد المساعدة.",
     navigation: {
       home: "الرئيسية",
       violence: "فهم العنف",
@@ -42,18 +45,21 @@ export const interfaceText = {
     },
   },
   fr: {
-    shortBrand: "Droits et soutien",
+    shortBrand: "AJASS",
+    associationName: "Association des jeunes pour les actions sociales et sanitaires",
     skip: "Aller au contenu",
     language: "Langue du site",
     navLabel: "Navigation principale",
     footerLabel: "Liens des pages",
     help: "Trouver de l’aide",
+    openMenu: "Ouvrir le menu",
+    closeMenu: "Fermer le menu",
     source: "Source officielle",
     readMore: "En savoir plus",
     directions: "Voir le service",
     call: "Appeler",
     explore: "Découvrir",
-    mission: "Informer sur les droits, prévenir les violences et faciliter l’accès à une orientation et à un soutien adaptés.",
+    mission: "Une initiative de l’AJASS pour sensibiliser aux violences faites aux femmes et aux filles au Maroc et faciliter l’accès aux ressources d’aide.",
     navigation: {
       home: "Accueil",
       violence: "Comprendre les violences",
@@ -69,71 +75,71 @@ export const interfaceText = {
 export const pageMeta = {
   home: {
     ar: {
-      title: "حياة خالية من العنف | حقوق النساء والفتيات بالمغرب",
+      title: "AJASS | حياة خالية من العنف للنساء والفتيات بالمغرب",
       description: "معلومات مبسطة بالعربية والفرنسية لفهم العنف والحقوق وطرق الوصول إلى الدعم في المغرب.",
     },
     fr: {
-      title: "Pour une vie sans violence | Droits et soutien au Maroc",
+      title: "AJASS | Pour une vie sans violence au Maroc",
       description: "Des repères bilingues pour comprendre les violences, les droits et les ressources d’aide au Maroc.",
     },
   },
   violence: {
     ar: {
-      title: "فهم العنف ضد النساء والفتيات | دليل الحقوق والدعم",
+      title: "AJASS | فهم العنف ضد النساء والفتيات",
       description: "تعريفات مبسطة وأمثلة محترمة لأشكال العنف الجسدي والنفسي والجنسي والاقتصادي والرقمي والاجتماعي.",
     },
     fr: {
-      title: "Comprendre les violences faites aux femmes | Guide au Maroc",
+      title: "AJASS | Comprendre les violences faites aux femmes",
       description: "Des définitions accessibles et des exemples respectueux des six formes de violence.",
     },
   },
   rights: {
     ar: {
-      title: "الحقوق والحماية القانونية | المغرب",
+      title: "AJASS | الحقوق والحماية القانونية بالمغرب",
       description: "مرجع مبسط للقانون 103-13 والدستور وخلايا التكفل وأدوار الاستماع والرعاية والتوجيه والعدالة.",
     },
     fr: {
-      title: "Droits et protection juridique des femmes | Maroc",
+      title: "AJASS | Droits et protection juridique des femmes au Maroc",
       description: "Repères sur la loi 103-13, la Constitution et les cellules de prise en charge au Maroc.",
     },
   },
   prevention: {
     ar: {
-      title: "الوقاية والمواكبة الاجتماعية | دليل الدعم",
+      title: "AJASS | الوقاية والمواكبة الاجتماعية",
       description: "مستويات الوقاية الثلاثة ومسار عملي من الاستقبال والإنصات إلى التوجيه والمتابعة.",
     },
     fr: {
-      title: "Prévention et accompagnement social | Guide au Maroc",
+      title: "AJASS | Prévention et accompagnement social",
       description: "Les trois niveaux de prévention et les quatre étapes d’un accompagnement social respectueux.",
     },
   },
   help: {
     ar: {
-      title: "طلب المساعدة | موارد رسمية في المغرب",
+      title: "AJASS | طلب المساعدة ومواردها في المغرب",
       description: "موارد رسمية حسب الحاجة: الخطر الفوري، الإنصات، الرعاية الصحية والتوجيه الاجتماعي أو القانوني.",
     },
     fr: {
-      title: "Trouver de l’aide | Ressources officielles au Maroc",
+      title: "AJASS | Trouver de l’aide au Maroc",
       description: "Des ressources officielles pour les urgences, l’écoute, les soins et l’orientation juridique ou sociale.",
     },
   },
   hackathon: {
     ar: {
-      title: "هاكاثون لمناهضة العنف | المشروع والأثر المنتظر",
+      title: "AJASS | هاكاثون لمناهضة العنف والمشروع",
       description: "فكرة مشروع رقمي مغربي يسهّل فهم العنف والوصول إلى مورد دعم موثوق.",
     },
     fr: {
-      title: "Hackathon contre les violences | Projet et impact attendu",
+      title: "AJASS | Hackathon contre les violences",
       description: "Le parcours d’un projet bilingue qui facilite la compréhension des violences et l’accès au soutien.",
     },
   },
   about: {
     ar: {
-      title: "عن الجمعية والمنهجية | حقوق النساء بالمغرب",
+      title: "AJASS | عن الجمعية ومنهجية المشروع",
       description: "رسالة العمل ومحاوره ومصادر المعلومات ومنهجية توثيق الأرقام والمراجع.",
     },
     fr: {
-      title: "L’association, ses axes et ses sources | Droits des femmes",
+      title: "AJASS | L’association et les sources du projet",
       description: "La mission, les axes d’action, les autrices du travail de référence et la méthode éditoriale.",
     },
   },
@@ -155,12 +161,12 @@ export function getRouteHead(page: PageKey, lang: Locale) {
 
 export const homeContent = {
   title: {
-    ar: "من أجل حياة خالية من العنف للنساء والفتيات في المغرب",
-    fr: "Pour une vie sans violence pour les femmes et les filles au Maroc",
+    ar: "من أجل حياة خالية من العنف",
+    fr: "Pour une vie sans violence",
   },
   intro: {
-    ar: "نرافق النساء والفتيات بالمعلومة التي تساعد على فهم الحقوق وأشكال العنف. ونُيسّر الوصول إلى موارد الإنصات والرعاية والتوجيه دون لوم أو أحكام.",
-    fr: "Nous partageons des repères pour mieux connaître les droits et reconnaître les violences. Nous facilitons l’accès à des ressources d’écoute, de soins et d’orientation, sans jugement.",
+    ar: "مبادرة من جمعية الشباب للأعمال الاجتماعية والصحية للتعريف بالعنف ضد النساء والفتيات في المغرب وتسهيل الوصول إلى موارد الدعم.",
+    fr: "Une initiative de l’AJASS pour comprendre les violences faites aux femmes et aux filles au Maroc et trouver des ressources d’aide.",
   },
   exploreTitle: { ar: "معلومات تقرّبك من الدعم", fr: "Des repères qui rapprochent du soutien" },
   exploreIntro: {
@@ -511,7 +517,7 @@ export const hackathonContent = {
     { ar: "تصل إلى مورد مساعدة مناسب لحاجتها ومرفق بمصدر رسمي.", fr: "Elle rejoint une ressource adaptée à son besoin, avec une source officielle." },
   ],
   fields: {
-    associationName: "",
+    associationName: "AJASS",
     date: "",
     venue: "",
     organizer: "",
@@ -521,7 +527,10 @@ export const hackathonContent = {
 } as const;
 
 export const associationConfig = {
-  officialName: { ar: "", fr: "" },
+  officialName: {
+    ar: "جمعية الشباب للأعمال الاجتماعية والصحية",
+    fr: "Association des jeunes pour les actions sociales et sanitaires",
+  },
   mission: interfaceText.ar.mission,
   axes: [
     {

@@ -25,6 +25,7 @@ function NotFoundComponent() {
         <div className="mt-6">
           <Link
             to="/"
+            search={{ lang: "ar" }}
             className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
             Go home
@@ -81,20 +82,19 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "حقوق وأمان | Droits et soutien" },
+      { title: "AJASS | حقوق النساء والفتيات بالمغرب" },
       {
         name: "description",
         content: "Repères bilingues sur les violences faites aux femmes et les ressources d’aide au Maroc.",
       },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "حقوق وأمان | Droits et soutien" },
+      { name: "author", content: "AJASS" },
+      { property: "og:title", content: "AJASS | حقوق النساء والفتيات بالمغرب" },
       {
         property: "og:description",
         content: "Repères bilingues sur les violences faites aux femmes et les ressources d’aide au Maroc.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {

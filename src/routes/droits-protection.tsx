@@ -5,7 +5,7 @@ import { getRouteHead, pagePaths, validateLocaleSearch } from "@/lib/site-conten
 
 export const Route = createFileRoute("/droits-protection")({
   validateSearch: validateLocaleSearch,
-  head: ({ search }) => getRouteHead("rights", search.lang),
+  head: ({ match }) => getRouteHead("rights", match.search.lang),
   component: RightsRoute,
 });
 

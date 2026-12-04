@@ -5,7 +5,7 @@ import { getRouteHead, pagePaths, validateLocaleSearch } from "@/lib/site-conten
 
 export const Route = createFileRoute("/association")({
   validateSearch: validateLocaleSearch,
-  head: ({ search }) => getRouteHead("about", search.lang),
+  head: ({ match }) => getRouteHead("about", match.search.lang),
   component: AssociationRoute,
 });
 
