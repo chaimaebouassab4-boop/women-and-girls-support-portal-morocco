@@ -21,7 +21,6 @@ import { Button } from "@/components/ui/button";
 import {
   accompanimentSteps,
   associationConfig,
-  contextLocations,
   effectsAndBarriers,
   emergencySource,
   hackathonContent,
@@ -37,7 +36,9 @@ import {
   type Locale,
   type PageKey,
 } from "@/lib/site-content";
+import { reportingLinks, researchContent } from "@/lib/research-content";
 import solidarityPhoto from "@/assets/solidarity-support.png";
+import violenceIllustration from "@/assets/violence-awareness.svg";
 import fullAssociationLogo from "@/assets/association.jpeg";
 import { Link } from "@tanstack/react-router";
 
@@ -75,6 +76,53 @@ function SectionHeading({ title, description }: { title: string; description?: s
       <h2>{title}</h2>
       {description ? <p>{description}</p> : null}
     </header>
+  );
+}
+
+type IllustratedCardItem = { title: Localized; detail: Localized };
+
+function IllustratedCards({
+  items,
+  lang,
+  className = "illustration-grid",
+}: {
+  items: readonly IllustratedCardItem[];
+  lang: Locale;
+  className?: string;
+}) {
+  return (
+    <div className={className}>
+      {items.map((item, index) => (
+        <article className="illustration-card" key={value("fr", item.title)}>
+          <span className="illustration-card__index" aria-hidden="true">
+            {String(index + 1).padStart(2, "0")}
+          </span>
+          <h3>{value(lang, item.title)}</h3>
+          <p>{value(lang, item.detail)}</p>
+        </article>
+      ))}
+    </div>
+  );
+}
+
+function LocalizedIllustrations({
+  items,
+  lang,
+  className = "illustration-list",
+}: {
+  items: readonly Localized[];
+  lang: Locale;
+  className?: string;
+}) {
+  return (
+    <ul className={className}>
+      {items.map((item, index) => (
+        <li key={`${index}-${value("fr", item)}`}>
+          <span className="illustration-list__mark" aria-hidden="true">{index + 1}</span>
+          <span>{value(lang, item)}</span>
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -206,18 +254,68 @@ const formIcons = {
 
 export function ViolencePage({ lang }: { lang: Locale }) {
   const text = interfaceText[lang];
+  const consequenceGroups = [
+    researchContent.consequences.psychological,
+    researchContent.consequences.social,
+    researchContent.consequences.economic,
+    researchContent.consequences.health,
+  ];
 
   return (
     <div className="page-container">
-      <PageHeading
-        lang={lang}
-        eyebrow={value(lang, { ar: "معلومات تحترم التجارب", fr: "Des repères sans jugement" })}
-        title={value(lang, { ar: "فهم العنف", fr: "Comprendre les violences" })}
-        description={value(lang, {
-          ar: "قد يتخذ العنف أشكالًا مختلفة، وقد يحدث في أكثر من سياق. لا تحتاج التجربة إلى أن تبدو بطريقة معينة حتى تستحقي الدعم.",
-          fr: "Les violences peuvent prendre différentes formes et survenir dans plusieurs contextes. Aucune expérience n’a besoin de correspondre à un modèle pour mériter d’être entendue.",
-        })}
-      />
+      <div className="violence-page-intro">
+        <PageHeading
+          lang={lang}
+          eyebrow={value(lang, { ar: "معلومات تحترم التجارب", fr: "Des repères sans jugement" })}
+          title={value(lang, { ar: "فهم العنف", fr: "Comprendre les violences" })}
+          description={value(lang, {
+            ar: "قد يتخذ العنف أشكالًا مختلفة، وقد يحدث في أكثر من سياق. لا تحتاج التجربة إلى أن تبدو بطريقة معينة حتى تستحقي الدعم.",
+            fr: "Les violences peuvent prendre différentes formes et survenir dans plusieurs contextes. Aucune expérience n’a besoin de correspondre à un modèle pour mériter d’être entendue.",
+          })}
+        />
+        <figure className="violence-illustration">
+          <img
+            src={violenceIllustration}
+            alt={value(lang, {
+              ar: "رسم توعوي لامرأة تحمي طفلة من يد مهددة، في دعوة إلى الوقاية من العنف.",
+              fr: "Illustration de sensibilisation : une femme protège une enfant d’une main menaçante, pour évoquer la prévention des violences.",
+            })}
+          />
+          <figcaption>
+            {value(lang, {
+              ar: "صورة رمزية للتوعية بالوقاية وحماية النساء والفتيات.",
+              fr: "Une image symbolique pour sensibiliser à la prévention et à la protection des femmes et des filles.",
+            })}
+          </figcaption>
+        </figure>
+      </div>
+
+      <section className="content-section report-overview">
+        <SectionHeading
+          title={value(lang, researchContent.overview.title)}
+          description={value(lang, researchContent.overview.context)}
+        />
+        <p className="report-overview__importance">{value(lang, researchContent.overview.importance)}</p>
+        <aside className="report-question">
+          <span className="section-kicker">{value(lang, { ar: "الإشكالية", fr: "Question de départ" })}</span>
+          <p>{value(lang, researchContent.overview.question)}</p>
+        </aside>
+        <div className="report-subsection">
+          <h3>{value(lang, { ar: "أهداف هذا العمل", fr: "Objectifs du travail" })}</h3>
+          <LocalizedIllustrations items={researchContent.overview.objectives} lang={lang} className="objective-list" />
+        </div>
+      </section>
+
+      <section className="content-section">
+        <SectionHeading
+          title={value(lang, { ar: "سمات مشتركة", fr: "Des caractéristiques à garder en tête" })}
+          description={value(lang, {
+            ar: "تختلف التجارب، وهذه السمات تساعد على فهم الظاهرة دون اختزال تجربة أي شخص.",
+            fr: "Les expériences sont différentes. Ces repères aident à comprendre le phénomène sans réduire le vécu de chaque personne.",
+          })}
+        />
+        <LocalizedIllustrations items={researchContent.characteristics} lang={lang} />
+      </section>
 
       <section className="content-section" aria-labelledby="forms-title">
         <SectionHeading
@@ -246,6 +344,28 @@ export function ViolencePage({ lang }: { lang: Locale }) {
         </div>
       </section>
 
+      <section className="content-section">
+        <SectionHeading
+          title={value(lang, { ar: "عوامل قد تساهم في استمرار العنف", fr: "Des facteurs qui peuvent favoriser les violences" })}
+          description={value(lang, {
+            ar: "قد تتداخل هذه العوامل وتزيد من صعوبة الخروج من وضعية العنف.",
+            fr: "Ces facteurs peuvent se combiner et renforcer certaines situations de vulnérabilité.",
+          })}
+        />
+        <IllustratedCards items={researchContent.factors} lang={lang} />
+      </section>
+
+      <section className="content-section context-band">
+        <SectionHeading
+          title={value(lang, { ar: "العنف مسألة حقوق إنسان", fr: "Les violences : une question de droits humains" })}
+          description={value(lang, {
+            ar: "تتطلب الوقاية والحماية مسؤولية مشتركة بين السلطات والمؤسسات والجمعيات والمجتمع المدني.",
+            fr: "La prévention et la protection impliquent les pouvoirs publics, les institutions, les associations et la société civile.",
+          })}
+        />
+        <LocalizedIllustrations items={researchContent.humanRights} lang={lang} className="rights-points" />
+      </section>
+
       <section className="content-section context-band" aria-labelledby="contexts-title">
         <div className="page-container">
           <SectionHeading
@@ -255,28 +375,49 @@ export function ViolencePage({ lang }: { lang: Locale }) {
               fr: "Elles peuvent avoir lieu dans la famille ou en dehors, en présence ou par l’intermédiaire du numérique.",
             })}
           />
-          <ul className="topic-pills" id="contexts-title">
-            {contextLocations.map((location) => (
-              <li key={location.fr}>{value(lang, location)}</li>
-            ))}
-          </ul>
+          <IllustratedCards items={researchContent.contexts} lang={lang} className="illustration-grid illustration-grid--two" />
         </div>
       </section>
 
-      <section className="content-section two-column" aria-label={value(lang, { ar: "الآثار والعوائق", fr: "Conséquences et obstacles" })}>
-        <div>
-          <h2>{value(lang, effectsAndBarriers.effectsTitle)}</h2>
-          <ul className="text-list">
-            {effectsAndBarriers.effects.map((item) => <li key={item.fr}>{value(lang, item)}</li>)}
-          </ul>
+      <section className="content-section">
+        <SectionHeading
+          title={value(lang, { ar: "فئات قد تواجه عوائق إضافية", fr: "Des femmes pouvant rencontrer des obstacles supplémentaires" })}
+          description={value(lang, {
+            ar: "قد تزيد بعض الظروف من التعرض للعنف أو تصعّب الوصول إلى الموارد. ويمكن أن تتعرض أي امرأة للعنف، مهما كان عمرها أو وضعها أو أصلها.",
+            fr: "Certaines situations peuvent accroître l’exposition ou compliquer l’accès aux ressources. Toute femme peut cependant subir des violences, quels que soient son âge, sa situation ou son origine.",
+          })}
+        />
+        <LocalizedIllustrations items={researchContent.vulnerableGroups} lang={lang} />
+      </section>
+
+      <section className="content-section">
+        <SectionHeading
+          title={value(lang, { ar: "آثار محتملة للعنف", fr: "Des conséquences possibles" })}
+          description={value(lang, {
+            ar: "قد تتداخل الآثار النفسية والاجتماعية والاقتصادية والصحية، وتختلف من تجربة إلى أخرى.",
+            fr: "Les répercussions psychologiques, sociales, économiques et sanitaires peuvent se cumuler et varient d’une expérience à l’autre.",
+          })}
+        />
+        <div className="consequence-grid">
+          {consequenceGroups.map((group) => (
+            <article className="consequence-card" key={value("fr", group.title)}>
+              <h3>{value(lang, group.title)}</h3>
+              <LocalizedIllustrations items={group.items} lang={lang} className="compact-illustration-list" />
+            </article>
+          ))}
         </div>
-        <div>
-          <h2>{value(lang, effectsAndBarriers.barriersTitle)}</h2>
-          <ul className="text-list">
-            {effectsAndBarriers.barriers.map((item) => <li key={item.fr}>{value(lang, item)}</li>)}
-          </ul>
-        </div>
-        <p className="section-lead">{value(lang, effectsAndBarriers.note)}</p>
+        <p className="report-note">{value(lang, researchContent.consequences.familyNote)} {value(lang, effectsAndBarriers.note)}</p>
+      </section>
+
+      <section className="content-section">
+        <SectionHeading
+          title={value(lang, effectsAndBarriers.barriersTitle)}
+          description={value(lang, {
+            ar: "هذه العوائق لا تقلل من جدية التجربة ولا تنقل مسؤولية العنف إلى من تعرضت له.",
+            fr: "Ces obstacles ne diminuent pas la gravité des faits et ne déplacent jamais la responsabilité vers la personne qui les subit.",
+          })}
+        />
+        <LocalizedIllustrations items={researchContent.reportingBarriers} lang={lang} />
       </section>
 
       <section className="content-section">
@@ -302,6 +443,17 @@ export function RightsPage({ lang }: { lang: Locale }) {
         })}
       />
 
+      <section className="content-section">
+        <SectionHeading
+          title={value(lang, { ar: "ثلاث ركائز للعمل المؤسساتي", fr: "Trois principes du cadre juridique et institutionnel" })}
+          description={value(lang, {
+            ar: "تجمع الأطر القانونية والمؤسساتية بين الوقاية والحماية والمساءلة لضمان احترام الحقوق.",
+            fr: "Les lois, institutions et mécanismes visent à prévenir les violences, protéger les personnes concernées et engager la responsabilité des auteurs conformément au droit.",
+          })}
+        />
+        <IllustratedCards items={researchContent.legalPrinciples} lang={lang} />
+      </section>
+
       <section className="content-section legal-grid">
         {(["constitution", "law"] as const).map((key) => {
           const item = legalSources[key];
@@ -315,6 +467,28 @@ export function RightsPage({ lang }: { lang: Locale }) {
         })}
       </section>
 
+      <section className="content-section context-band">
+        <SectionHeading
+          title={value(lang, { ar: "اتفاقيات ومرجعيات دولية", fr: "Conventions et repères internationaux" })}
+          description={value(lang, {
+            ar: "يندرج هذا الموضوع أيضًا ضمن مرجعيات حقوق الإنسان وحقوق المرأة والطفل.",
+            fr: "Le travail de référence mentionne également les cadres internationaux relatifs aux droits humains, des femmes et des enfants.",
+          })}
+        />
+        <LocalizedIllustrations items={researchContent.conventions} lang={lang} />
+      </section>
+
+      <section className="content-section">
+        <SectionHeading
+          title={value(lang, { ar: "جهات تتدخل ضمن اختصاصها", fr: "Des institutions qui interviennent selon leurs compétences" })}
+          description={value(lang, {
+            ar: "تتطلب الاستجابة تنسيقًا بين مؤسسات متعددة. تختلف المهام والخدمات حسب الجهة والمكان.",
+            fr: "La réponse repose sur plusieurs acteurs ; leurs missions et les services disponibles varient selon l’institution et le lieu.",
+          })}
+        />
+        <IllustratedCards items={researchContent.institutions} lang={lang} className="illustration-grid illustration-grid--two" />
+      </section>
+
       <section className="content-section">
         <SectionHeading
           title={value(lang, { ar: "دور خلايا التكفل", fr: "Le rôle des cellules de prise en charge" })}
@@ -324,6 +498,7 @@ export function RightsPage({ lang }: { lang: Locale }) {
           })}
         />
         <OfficialSource lang={lang} title={value(lang, legalSources.law.title)} url={legalSources.law.url} />
+        <LocalizedIllustrations items={researchContent.cellsTasks} lang={lang} className="process-flow" />
       </section>
 
       <section className="content-section" aria-label={value(lang, { ar: "أنواع الخدمات", fr: "Types de services" })}>
@@ -336,6 +511,17 @@ export function RightsPage({ lang }: { lang: Locale }) {
             </article>
           ))}
         </div>
+      </section>
+
+      <section className="content-section">
+        <SectionHeading
+          title={value(lang, { ar: "أدوار مهنية في الوقاية والحماية", fr: "Le rôle des professionnels du travail social" })}
+          description={value(lang, {
+            ar: "تساعد معرفة النصوص والخدمات على الإعلام وتقييم الاحتياجات والتوجيه، مع احترام السرية والاختيارات والحقوق.",
+            fr: "Connaître les textes et les dispositifs aide à informer, évaluer les besoins et orienter, dans le respect des droits et des choix de la personne.",
+          })}
+        />
+        <IllustratedCards items={researchContent.professionalRoles} lang={lang} />
       </section>
 
       <section className="content-section">
@@ -365,6 +551,17 @@ export function PreventionPage({ lang }: { lang: Locale }) {
 
       <section className="content-section">
         <SectionHeading
+          title={value(lang, { ar: "ثلاثة مسارات متكاملة", fr: "Trois démarches complémentaires" })}
+          description={value(lang, {
+            ar: "تجمع الاستجابة بين الوقاية من العنف، والتوعية، ومواكبة الأشخاص المتضررين مع احترام الكرامة والحقوق والاستقلالية.",
+            fr: "La réponse associe prévention, sensibilisation et accompagnement, dans le respect de la dignité, des droits et de l’autonomie.",
+          })}
+        />
+        <IllustratedCards items={researchContent.preventionPillars} lang={lang} />
+      </section>
+
+      <section className="content-section">
+        <SectionHeading
           title={value(lang, { ar: "مستويات الوقاية الثلاثة", fr: "Les trois niveaux de prévention" })}
           description={value(lang, {
             ar: "يكمل كل مستوى الآخر؛ والأمثلة المقترحة قابلة للتكييف حسب السياق.",
@@ -381,6 +578,23 @@ export function PreventionPage({ lang }: { lang: Locale }) {
             </article>
           ))}
         </div>
+        <p className="report-note">{value(lang, researchContent.preventionSettings)}</p>
+      </section>
+
+      <section className="content-section">
+        <SectionHeading
+          title={value(lang, { ar: "أفكار للتوعية", fr: "Des exemples d’actions de sensibilisation" })}
+          description={value(lang, {
+            ar: "تساعد التوعية على مواجهة تطبيع العنف وتعزيز ثقافة الاحترام واللاعنف.",
+            fr: "La sensibilisation aide à lutter contre la banalisation des violences et à promouvoir le respect et la non-violence.",
+          })}
+        />
+        <LocalizedIllustrations items={researchContent.awarenessActions} lang={lang} />
+        <aside className="proposal-band report-proposal">
+          <p className="section-kicker">{value(lang, researchContent.inasWorkshop.title)}</p>
+          <p>{value(lang, researchContent.inasWorkshop.note)}</p>
+          <LocalizedIllustrations items={researchContent.inasWorkshop.parts} lang={lang} className="compact-illustration-list" />
+        </aside>
       </section>
 
       <section className="content-section" aria-labelledby="pathway-title">
@@ -402,15 +616,46 @@ export function PreventionPage({ lang }: { lang: Locale }) {
         </div>
       </section>
 
-      <section className="content-section proposal-band">
-        <p className="section-kicker">{value(lang, { ar: "فكرة نشاط مقترحة", fr: "Proposition d’activité" })}</p>
-        <h2>{value(lang, { ar: "يوم تحسيسي حول العنف النفسي في المعهد الوطني للعمل الاجتماعي (INAS)", fr: "Une journée de sensibilisation à la violence psychologique à l’INAS" })}</h2>
-        <p className="section-lead">
-          {value(lang, {
-            ar: "مقترح للتوعية والنقاش داخل المعهد الوطني للعمل الاجتماعي؛ ليس إعلانًا عن نشاط مبرمج.",
-            fr: "Une proposition de sensibilisation et d’échange à l’Institut national de l’action sociale ; il ne s’agit pas d’une activité annoncée.",
+      <section className="content-section">
+        <SectionHeading
+          title={value(lang, { ar: "مسؤوليات مهنية في المواكبة", fr: "Repères pour l’accompagnement social" })}
+          description={value(lang, {
+            ar: "لا تقتصر المواكبة على المساعدة المادية أو الإدارية؛ بل تأخذ الوضع العام والموارد والاختيارات بعين الاعتبار.",
+            fr: "L’accompagnement ne se limite pas à une aide matérielle ou administrative : il considère la situation globale, les ressources et les choix de la personne.",
           })}
-        </p>
+        />
+        <LocalizedIllustrations items={researchContent.socialWorkTasks} lang={lang} />
+        <p className="report-note">{value(lang, researchContent.professionalAnalysis)}</p>
+      </section>
+
+      <section className="content-section">
+        <SectionHeading
+          title={value(lang, { ar: "توصيات لتطوير الاستجابة", fr: "Recommandations pour renforcer la réponse" })}
+          description={value(lang, {
+            ar: "تقترح الوثيقة أربعة مجالات للتحسين: الوقاية والحماية والمواكبة والتنسيق المؤسساتي.",
+            fr: "Le travail de référence propose d’agir sur quatre leviers : prévention, protection, accompagnement social et coordination institutionnelle.",
+          })}
+        />
+        <div className="illustration-grid illustration-grid--two">
+          {researchContent.recommendations.map((item, index) => (
+            <article className="illustration-card recommendation-card" key={value("fr", item.title)}>
+              <span className="illustration-card__index" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+              <h3>{value(lang, item.title)}</h3>
+              <LocalizedIllustrations items={item.items} lang={lang} className="compact-illustration-list" />
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="content-section context-band">
+        <SectionHeading
+          title={value(lang, { ar: "آفاق مستقبلية", fr: "Perspectives d’avenir" })}
+          description={value(lang, {
+            ar: "تتطلب الاستدامة مقاربة تشاركية وشاملة وتقييمًا مستمرًا لما ينجح وما يحتاج إلى تطوير.",
+            fr: "Une approche durable et inclusive suppose de coordonner les acteurs et d’évaluer les réponses dans le temps.",
+          })}
+        />
+        <LocalizedIllustrations items={researchContent.futurePerspectives} lang={lang} />
       </section>
     </div>
   );
@@ -477,6 +722,29 @@ export function HelpPage({ lang }: { lang: Locale }) {
           })}
         </p>
       </aside>
+
+      <section className="content-section help-structures">
+        <SectionHeading
+          title={value(lang, { ar: "مؤسسات وموارد للتوجيه", fr: "Structures et dispositifs d’orientation" })}
+          description={value(lang, {
+            ar: "تتوزع مهام الاستقبال والحماية والعلاج والتوجيه بين مؤسسات مختلفة؛ وتختلف الخدمات بحسب الجهة والمكان.",
+            fr: "L’accueil, la protection, les soins et l’orientation relèvent de plusieurs acteurs ; les services varient selon l’institution et le lieu.",
+          })}
+        />
+        <IllustratedCards items={researchContent.institutions} lang={lang} className="illustration-grid illustration-grid--two" />
+        <aside className="resource-note">
+          <h3>{value(lang, reportingLinks.title)}</h3>
+          <p>{value(lang, reportingLinks.detail)}</p>
+          <OfficialSource lang={lang} title={value(lang, serviceSources.womenServices.title)} url={reportingLinks.url} />
+        </aside>
+        <p className="report-note">
+          {value(lang, {
+            ar: "تشير الصفحة الوزارية إلى وجود أكثر من 65 مؤسسة متعددة الوظائف للنساء تقدم خدمات اجتماعية وإنصات ومواكبة وتمكين. تحققي من اللائحة الرسمية لمعرفة المتاح محليًا.",
+            fr: "La page ministérielle indique plus de 65 établissements multifonctionnels des femmes proposant aide sociale, écoute, accompagnement et autonomisation. Consultez la liste officielle pour connaître l’offre locale.",
+          })}{" "}
+          <OfficialSource lang={lang} title={value(lang, serviceSources.womenCentres.title)} url={serviceSources.womenCentres.url} />
+        </p>
+      </section>
 
       {helpCategories.map((group) => (
         <section className="help-group" key={group.key}>
@@ -615,10 +883,10 @@ export function AssociationPage({ lang }: { lang: Locale }) {
 
         <section className="content-section">
           <SectionHeading
-            title={value(lang, { ar: "العمل المرجعي", fr: "Travail de référence" })}
+            title={value(lang, { ar: "العنف ضد النساء في المغرب: إطار مفاهيمي وقانوني واجتماعي وآليات الوقاية وآفاق المكافحة", fr: "La violence à l’égard des femmes au Maroc : cadre conceptuel, juridique et social, mécanismes de prévention et perspectives de lutte" })}
             description={value(lang, {
               ar: "مع الإشارة إلى مؤلفات العمل المرجعي كما وردت في الملف المقدم.",
-              fr: "Les autrices du travail de référence sont créditées selon les informations communiquées dans le brief.",
+              fr: "Travail de référence réalisé par Jannat Gheziel Kanjaa, Aicha Arhmane et Malak Oubalkheir. Ses principaux repères sont repris et illustrés dans les pages thématiques du site.",
             })}
           />
           {associationConfig.authors.map((author) => (
@@ -635,11 +903,32 @@ export function AssociationPage({ lang }: { lang: Locale }) {
           <p className="section-kicker">{value(lang, { ar: "الشفافية", fr: "Transparence" })}</p>
           <h2>{value(lang, { ar: "المصادر والمنهجية", fr: "Sources et méthodologie" })}</h2>
           <p>{value(lang, associationConfig.method)}</p>
+          <div className="report-subsection">
+            <h3>{value(lang, { ar: "خطوات البحث والتحقق", fr: "Démarche de recherche et de vérification" })}</h3>
+            <IllustratedCards items={researchContent.researchMethods} lang={lang} className="illustration-grid illustration-grid--two" />
+          </div>
+          <figure className="report-stat">
+            <figcaption>
+              <h3>{value(lang, researchContent.statistic.title)}</h3>
+              <p>{value(lang, researchContent.statistic.label)}</p>
+            </figcaption>
+            <div className="report-stat__rows" role="img" aria-label={value(lang, researchContent.statistic.label)}>
+              {researchContent.statistic.values.map((item) => (
+                <div className="report-stat__row" key={item.year}>
+                  <span className="report-stat__year">{item.year}</span>
+                  <span className="report-stat__track"><span style={{ width: item.width }} /></span>
+                  <strong>{item.value}</strong>
+                </div>
+              ))}
+            </div>
+            <p className="report-stat__note">{value(lang, researchContent.statistic.note)}</p>
+          </figure>
           <ul className="source-list">
             <li><OfficialSource lang={lang} title={value(lang, legalSources.constitution.title)} url={legalSources.constitution.url} /></li>
             <li><OfficialSource lang={lang} title={value(lang, legalSources.law.title)} url={legalSources.law.url} /></li>
             <li><OfficialSource lang={lang} title={value(lang, serviceSources.womenServices.title)} url={serviceSources.womenServices.url} /></li>
             <li><OfficialSource lang={lang} title={value(lang, emergencySource.title)} url={emergencySource.url} /></li>
+            <li><OfficialSource lang={lang} title={value(lang, { ar: "المندوبية السامية للتخطيط — تقرير الكرامة والمساواة", fr: "HCP — Rapport Dignité et égalité, population et développement au Maroc" })} url="https://www.hcp.ma/file/240229/" /></li>
           </ul>
           <p className="section-lead">
             <CircleHelp aria-hidden="true" size={18} /> {value(lang, {

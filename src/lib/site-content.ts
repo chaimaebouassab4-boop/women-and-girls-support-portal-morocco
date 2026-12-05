@@ -370,19 +370,19 @@ export const preventionLevels = [
 export const accompanimentSteps = [
   {
     title: { ar: "الاستقبال والإنصات", fr: "Accueil et écoute" },
-    description: { ar: "خلق مساحة آمنة لفهم ما تحتاج إليه المرأة.", fr: "Créer un espace respectueux pour comprendre le besoin de la personne." },
+    description: { ar: "بناء علاقة ثقة، والإنصات دون أحكام مع احترام الكرامة والسرية.", fr: "Créer une relation de confiance, écouter sans jugement et respecter la dignité et la confidentialité." },
   },
   {
     title: { ar: "التقييم", fr: "Évaluation" },
-    description: { ar: "تحديد الأولويات والمخاطر والموارد المتاحة، بمشاركة المعنية.", fr: "Identifier les priorités, les risques et les ressources avec la personne concernée." },
+    description: { ar: "فهم الوضع الأسري والاقتصادي والنفسي والاجتماعي وتحديد الأولويات والموارد بمشاركة المعنية.", fr: "Analyser la situation familiale, économique, psychologique et sociale, puis identifier les priorités et ressources avec la personne concernée." },
   },
   {
     title: { ar: "التوجيه", fr: "Orientation" },
-    description: { ar: "تقديم الخيارات المناسبة وربطها بالجهة المختصة.", fr: "Proposer des options adaptées et faciliter le contact avec le service compétent." },
+    description: { ar: "توجيه المرأة نحو الخدمات الصحية والقضائية ومراكز الإنصات والجمعيات المتخصصة بحسب حاجتها.", fr: "Orienter selon les besoins vers les structures de santé, les services judiciaires, les centres d’écoute ou les associations spécialisées." },
   },
   {
     title: { ar: "المتابعة", fr: "Suivi" },
-    description: { ar: "التحقق من وصول الدعم وتكييف المسار حسب تطور الحاجة.", fr: "Vérifier que le soutien a pu être rejoint et adapter le parcours aux besoins." },
+    description: { ar: "مواكبة الخطوات نحو الاستقلالية وإعادة الاندماج الاجتماعي وتكييف المسار حسب تطور الحاجة.", fr: "Accompagner les démarches, soutenir l’autonomie et la réinsertion sociale, puis adapter le parcours à l’évolution des besoins." },
   },
 ] as const;
 
@@ -478,6 +478,12 @@ export const helpCategories = [
         title: { ar: "نقاط الاتصال الرسمية في حالة العنف", fr: "Points de contact officiels en cas de violence" },
         role: { ar: "صفحة حكومية تجمع معلومات الاتصال وموارد التكفل المتاحة.", fr: "Une page ministérielle qui présente des contacts et ressources de prise en charge." },
         area: { ar: "المغرب", fr: "Maroc" },
+        source: serviceSources.womenServices,
+      },
+      {
+        title: { ar: "منصة النيابة العامة للتبليغ عن العنف ضد النساء", fr: "Plateforme de signalement du Ministère public" },
+        role: { ar: "تدرجها الوزارة المكلفة بالتضامن ضمن نقاط الاتصال الرسمية. راجعي الصفحة الوزارية لمعرفة كيفيات الولوج إلى الخدمة.", fr: "Référencée parmi les points de contact par le ministère chargé de la Solidarité. Consultez sa page pour accéder au service et vérifier ses modalités." },
+        area: { ar: "المغرب — عبر صفحة الوزارة الرسمية", fr: "Maroc — via la page officielle du ministère" },
         source: serviceSources.womenServices,
       },
     ],
