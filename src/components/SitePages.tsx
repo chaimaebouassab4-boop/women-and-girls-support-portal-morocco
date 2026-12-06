@@ -12,6 +12,7 @@ import {
   Landmark,
   MessageCircleHeart,
   MonitorSmartphone,
+  Phone,
   ShieldAlert,
   Sparkles,
   UsersRound,
@@ -39,6 +40,15 @@ import {
 import { reportingLinks, researchContent } from "@/lib/research-content";
 import solidarityPhoto from "@/assets/solidarity-support.png";
 import violenceIllustration from "@/assets/violence-awareness.svg";
+import violencePhysicalIllustration from "@/assets/illustrations/violence-physical.svg";
+import violencePsychologicalIllustration from "@/assets/illustrations/violence-psychological.svg";
+import violenceSexualIllustration from "@/assets/illustrations/violence-sexual.svg";
+import violenceEconomicIllustration from "@/assets/illustrations/violence-economic.svg";
+import violenceDigitalIllustration from "@/assets/illustrations/violence-digital.svg";
+import violenceSocialIllustration from "@/assets/illustrations/violence-social.svg";
+import rightsIllustration from "@/assets/illustrations/rights.svg";
+import preventionIllustration from "@/assets/illustrations/prevention.svg";
+import helpIllustration from "@/assets/illustrations/help.svg";
 import fullAssociationLogo from "@/assets/association.jpeg";
 import { Link } from "@tanstack/react-router";
 
@@ -46,6 +56,21 @@ type Localized = { ar: string; fr: string };
 
 function value(locale: Locale, text: Localized) {
   return text[locale];
+}
+
+type EmergencyResource = {
+  title: { ar: string; fr: string };
+  phone: string;
+};
+
+function isPhoneResource(resource: unknown): resource is EmergencyResource {
+  return (
+    typeof resource === "object" &&
+    resource !== null &&
+    "phone" in resource &&
+    typeof (resource as { phone: unknown }).phone === "string" &&
+    "title" in resource
+  );
 }
 
 function PageHeading({
@@ -158,6 +183,47 @@ function PageLink({
   );
 }
 
+const formIllustrations = {
+  physical: violencePhysicalIllustration,
+  psychological: violencePsychologicalIllustration,
+  sexual: violenceSexualIllustration,
+  economic: violenceEconomicIllustration,
+  digital: violenceDigitalIllustration,
+  social: violenceSocialIllustration,
+} as const;
+
+function EmergencyStrip({ lang }: { lang: Locale }) {
+  const emergencyPhones: EmergencyResource[] = [];
+  for (const group of helpCategories) {
+    for (const resource of group.resources) {
+      if (isPhoneResource(resource)) emergencyPhones.push(resource);
+    }
+  }
+  return (
+    <section
+      className="emergency-strip"
+      aria-label={lang === "ar" ? "أرقام الطوارئ" : "Numéros d’urgence"}
+    >
+      <div className="emergency-strip__inner">
+        <p className="emergency-strip__label">
+          {lang === "ar" ? "أرقام الطوارئ" : "Numéros d’urgence"}
+        </p>
+        <ul className="emergency-strip__list">
+          {emergencyPhones.map((resource) => (
+            <li className="emergency-strip__item" key={resource.phone}>
+              <a href={`tel:${resource.phone}`}>
+                <Phone aria-hidden="true" size={17} />
+                <span className="emergency-strip__name">{value(lang, resource.title)}</span>
+                <span className="emergency-strip__number">{resource.phone}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
 export function HomePage({ lang }: { lang: Locale }) {
   const text = interfaceText[lang];
   const Arrow = lang === "ar" ? ArrowLeft : ArrowRight;
@@ -197,6 +263,8 @@ export function HomePage({ lang }: { lang: Locale }) {
         </section>
       </div>
 
+      <EmergencyStrip lang={lang} />
+
       <section className="home-channels">
         <div className="page-container">
           <SectionHeading
@@ -207,7 +275,7 @@ export function HomePage({ lang }: { lang: Locale }) {
             {homeContent.explorationCards.map((card) => (
               <Link
                 key={card.page}
-                className="route-card"
+                className={`route-card route-card--${card.page}`}
                 to={pagePaths[card.page]}
                 search={{ lang }}
               >
@@ -224,16 +292,137 @@ export function HomePage({ lang }: { lang: Locale }) {
         </div>
       </section>
 
-      <section className="home-hackathon">
-        <div className="page-container home-hackathon__inner">
-          <div>
-            <p className="section-kicker">{value(lang, homeContent.hackathonEyebrow)}</p>
-            <h2>{value(lang, homeContent.hackathonTitle)}</h2>
-            <p>{value(lang, homeContent.hackathonDetail)}</p>
+      <section className="home-section home-section--white home-violence-preview">
+        <div className="page-container">
+          <div className="home-violence-preview__inner">
+            <figure className="page-illustration">
+              <img
+                src={violenceIllustration}
+                alt={value(lang, {
+                  ar: "رسم توعوي لامرأة تحمي طفلة من يد مهددة، في دعوة إلى الوقاية من العنف.",
+                  fr: "Illustration de sensibilisation : une femme protège une enfant d’une main menaçante, pour évoquer la prévention des violences.",
+                })}
+              />
+              <figcaption>
+                {value(lang, {
+                  ar: "صورة رمزية للتوعية بالوقاية وحماية النساء والفتيات.",
+                  fr: "Une image symbolique pour sensibiliser à la prévention et à la protection des femmes et des filles.",
+                })}
+              </figcaption>
+            </figure>
+            <div>
+              <SectionHeading
+                title={value(lang, {
+                  ar: "فهم العنف",
+                  fr: "Comprendre les violences",
+                })}
+                description={value(lang, {
+                  ar: "قد يتخذ العنف أشكالًا مختلفة، وقد يحدث في أكثر من سياق.",
+                  fr: "Les violences peuvent prendre différentes formes et survenir dans plusieurs contextes.",
+                })}
+              />
+              <ul className="home-violence-preview__list">
+                {violenceForms.map((form) => (
+                  <li key={form.key}>
+                    <Link to={pagePaths.violence} search={{ lang }} hash="forms">
+                      {value(lang, form.title)}
+                      <Arrow aria-hidden="true" size={16} />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
-          <div>
-            <PageLink lang={lang} page="hackathon" variant="secondary" size="lg">
-              {text.explore}
+        </div>
+      </section>
+
+      <section className="home-section home-section--mist home-rights-band">
+        <div className="page-container">
+          <div className="home-rights-band__inner">
+            <div>
+              <SectionHeading
+                title={value(lang, {
+                  ar: "الحقوق والحماية",
+                  fr: "Droits et protection",
+                })}
+                description={value(lang, {
+                  ar: "القانون رقم 103-13، الذي دخل حيز التنفيذ في شتنبر 2018، ودستور 2011.",
+                  fr: "La loi n° 103.13, entrée en vigueur en septembre 2018, et la Constitution de 2011.",
+                })}
+              />
+              <div className="button-row">
+                <PageLink lang={lang} page="rights" variant="outline" size="lg">
+                  {value(lang, {
+                    ar: "الحقوق والحماية",
+                    fr: "Droits et protection",
+                  })}
+                  <Arrow aria-hidden="true" size={18} />
+                </PageLink>
+              </div>
+            </div>
+            <figure className="page-illustration">
+              <img
+                src={rightsIllustration}
+                alt={value(lang, {
+                  ar: "رسم رمزي لميزان العدالة ووثيقة مختومة: القانون يحمي.",
+                  fr: "Illustration symbolique : une balance et un document scellé — la loi protège.",
+                })}
+              />
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section className="home-section home-prevention-band">
+        <div className="page-container">
+          <div className="home-prevention-band__inner">
+            <figure className="page-illustration">
+              <img
+                src={preventionIllustration}
+                alt={value(lang, {
+                  ar: "رسم رمزي لثلاث درجات صاعدة تؤدي إلى نبتة: الوقاية نمو خطوة بخطوة.",
+                  fr: "Illustration symbolique : trois marches qui montent vers une jeune pousse — la prévention grandit pas à pas.",
+                })}
+              />
+            </figure>
+            <div>
+              <SectionHeading
+                title={value(lang, {
+                  ar: "الوقاية والمواكبة",
+                  fr: "Prévention et accompagnement",
+                })}
+                description={value(lang, {
+                  ar: "ثلاثة مستويات للوقاية، وأربع خطوات للمواكبة: الاستقبال والإنصات، التقييم، التوجيه، المتابعة.",
+                  fr: "Trois niveaux de prévention et quatre étapes d’accompagnement : accueil et écoute, évaluation, orientation, suivi.",
+                })}
+              />
+              <div className="button-row">
+                <PageLink lang={lang} page="prevention" variant="outline" size="lg">
+                  {value(lang, {
+                    ar: "الوقاية والمواكبة",
+                    fr: "Prévention et accompagnement",
+                  })}
+                  <Arrow aria-hidden="true" size={18} />
+                </PageLink>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="home-section home-section--muted home-trust-band">
+        <div className="page-container">
+          <SectionHeading
+            title={value(lang, {
+              ar: "لماذا يمكنك الوثوق بهذا الموقع؟",
+              fr: "Pourquoi faire confiance à ce site ?",
+            })}
+            description={value(lang, associationConfig.method)}
+          />
+          <p>{text.mission}</p>
+          <div className="button-row">
+            <PageLink lang={lang} page="about" variant="outline" size="lg">
+              {value(lang, { ar: "من نحن", fr: "L’association" })}
               <Arrow aria-hidden="true" size={18} />
             </PageLink>
           </div>
@@ -290,6 +479,16 @@ export function ViolencePage({ lang }: { lang: Locale }) {
         </figure>
       </div>
 
+      <nav
+        className="anchor-list"
+        aria-label={value(lang, { ar: "في هذه الصفحة", fr: "Sur cette page" })}
+      >
+        <a href="#forms">{value(lang, { ar: "الأشكال", fr: "Les formes" })}</a>
+        <a href="#contexts">{value(lang, { ar: "السياقات", fr: "Les contextes" })}</a>
+        <a href="#consequences">{value(lang, { ar: "الآثار", fr: "Les conséquences" })}</a>
+        <a href="#barriers">{value(lang, { ar: "العوائق", fr: "Les obstacles" })}</a>
+      </nav>
+
       <section className="content-section report-overview">
         <SectionHeading
           title={value(lang, researchContent.overview.title)}
@@ -317,20 +516,29 @@ export function ViolencePage({ lang }: { lang: Locale }) {
         <LocalizedIllustrations items={researchContent.characteristics} lang={lang} />
       </section>
 
-      <section className="content-section" aria-labelledby="forms-title">
+      <section className="content-section" id="forms" aria-labelledby="forms-title">
         <SectionHeading
-          title={value(lang, { ar: "ستة أشكال شائعة", fr: "Six formes à reconnaître" })}
+          title={value(lang, {
+            ar: "ستة أشكال شائعة",
+            fr: "Six formes à reconnaître",
+          })}
           description={value(lang, {
             ar: "هذه أمثلة للتوعية وليست قائمة شاملة أو بديلًا عن الاستشارة المتخصصة.",
             fr: "Ces exemples servent à sensibiliser ; ils ne constituent ni une liste exhaustive ni un avis spécialisé.",
           })}
         />
         <div className="violence-grid" id="forms-title">
-          {violenceForms.map((item) => {
+          {violenceForms.map((item, index) => {
             const Icon = formIcons[item.key];
             return (
               <article className="violence-card" key={item.key}>
+                <figure className="violence-card__figure">
+                  <img src={formIllustrations[item.key]} alt={value(lang, item.definition)} />
+                </figure>
                 <div className="violence-card__top">
+                  <span className="violence-card__index" aria-hidden="true">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
                   <span className="topic-icon" aria-hidden="true">
                     <Icon size={22} />
                   </span>
@@ -366,17 +574,26 @@ export function ViolencePage({ lang }: { lang: Locale }) {
         <LocalizedIllustrations items={researchContent.humanRights} lang={lang} className="rights-points" />
       </section>
 
-      <section className="content-section context-band" aria-labelledby="contexts-title">
-        <div className="page-container">
-          <SectionHeading
-            title={value(lang, { ar: "أين يمكن أن يحدث العنف؟", fr: "Où les violences peuvent-elles survenir ?" })}
-            description={value(lang, {
-              ar: "قد يحدث داخل الأسرة أو خارجها، حضوريًا أو عبر الوسائط الرقمية.",
-              fr: "Elles peuvent avoir lieu dans la famille ou en dehors, en présence ou par l’intermédiaire du numérique.",
-            })}
-          />
-          <IllustratedCards items={researchContent.contexts} lang={lang} className="illustration-grid illustration-grid--two" />
-        </div>
+      <section
+        className="content-section context-band"
+        id="contexts"
+        aria-labelledby="contexts-title"
+      >
+        <SectionHeading
+          title={value(lang, {
+            ar: "أين يمكن أن يحدث العنف؟",
+            fr: "Où les violences peuvent-elles survenir ?",
+          })}
+          description={value(lang, {
+            ar: "قد يحدث داخل الأسرة أو خارجها، حضوريًا أو عبر الوسائط الرقمية.",
+            fr: "Elles peuvent avoir lieu dans la famille ou en dehors, en présence ou par l’intermédiaire du numérique.",
+          })}
+        />
+        <IllustratedCards
+          items={researchContent.contexts}
+          lang={lang}
+          className="illustration-grid illustration-grid--two"
+        />
       </section>
 
       <section className="content-section">
@@ -390,9 +607,12 @@ export function ViolencePage({ lang }: { lang: Locale }) {
         <LocalizedIllustrations items={researchContent.vulnerableGroups} lang={lang} />
       </section>
 
-      <section className="content-section">
+      <section className="content-section" id="consequences">
         <SectionHeading
-          title={value(lang, { ar: "آثار محتملة للعنف", fr: "Des conséquences possibles" })}
+          title={value(lang, {
+            ar: "آثار محتملة للعنف",
+            fr: "Des conséquences possibles",
+          })}
           description={value(lang, {
             ar: "قد تتداخل الآثار النفسية والاجتماعية والاقتصادية والصحية، وتختلف من تجربة إلى أخرى.",
             fr: "Les répercussions psychologiques, sociales, économiques et sanitaires peuvent se cumuler et varient d’une expérience à l’autre.",
@@ -409,7 +629,7 @@ export function ViolencePage({ lang }: { lang: Locale }) {
         <p className="report-note">{value(lang, researchContent.consequences.familyNote)} {value(lang, effectsAndBarriers.note)}</p>
       </section>
 
-      <section className="content-section">
+      <section className="content-section" id="barriers">
         <SectionHeading
           title={value(lang, effectsAndBarriers.barriersTitle)}
           description={value(lang, {
@@ -453,6 +673,16 @@ export function RightsPage({ lang }: { lang: Locale }) {
         />
         <IllustratedCards items={researchContent.legalPrinciples} lang={lang} />
       </section>
+
+      <figure className="page-illustration">
+        <img
+          src={rightsIllustration}
+          alt={value(lang, {
+            ar: "رسم رمزي لميزان العدالة ووثيقة مختومة: القانون يحمي.",
+            fr: "Illustration symbolique : une balance et un document scellé — la loi protège.",
+          })}
+        />
+      </figure>
 
       <section className="content-section legal-grid">
         {(["constitution", "law"] as const).map((key) => {
@@ -525,12 +755,10 @@ export function RightsPage({ lang }: { lang: Locale }) {
       </section>
 
       <section className="content-section">
-        <Button asChild variant="outline" size="lg">
-          <Link to={pagePaths.help} search={{ lang }}>
-            {interfaceText[lang].help}
-            {lang === "ar" ? <ArrowLeft aria-hidden="true" /> : <ArrowRight aria-hidden="true" />}
-          </Link>
-        </Button>
+        <PageLink lang={lang} page="help" size="lg">
+          <HeartHandshake aria-hidden="true" />
+          {interfaceText[lang].help}
+        </PageLink>
       </section>
     </div>
   );
@@ -561,8 +789,20 @@ export function PreventionPage({ lang }: { lang: Locale }) {
       </section>
 
       <section className="content-section">
+        <figure className="page-illustration">
+          <img
+            src={preventionIllustration}
+            alt={value(lang, {
+              ar: "رسم رمزي لثلاث درجات صاعدة تؤدي إلى نبتة: الوقاية نمو خطوة بخطوة.",
+              fr: "Illustration symbolique : trois marches qui montent vers une jeune pousse — la prévention grandit pas à pas.",
+            })}
+          />
+        </figure>
         <SectionHeading
-          title={value(lang, { ar: "مستويات الوقاية الثلاثة", fr: "Les trois niveaux de prévention" })}
+          title={value(lang, {
+            ar: "مستويات الوقاية الثلاثة",
+            fr: "Les trois niveaux de prévention",
+          })}
           description={value(lang, {
             ar: "يكمل كل مستوى الآخر؛ والأمثلة المقترحة قابلة للتكييف حسب السياق.",
             fr: "Ces niveaux se complètent ; les exemples peuvent être adaptés à chaque contexte.",
@@ -682,9 +922,14 @@ function ResourceCard({ lang, resource }: { lang: Locale; resource: (typeof help
       </p>
       <div className="resource-card__actions">
         {"phone" in resource ? (
-          <Button asChild size="sm">
-            <a href={`tel:${resource.phone}`} aria-label={`${value(lang, { ar: "اتصال بـ", fr: "Appeler le" })} ${title} ${resource.phone}`}>
-              {interfaceText[lang].call} {resource.phone}
+          <Button asChild size="call">
+            <a
+              href={`tel:${resource.phone}`}
+              aria-label={`${value(lang, { ar: "اتصال بـ", fr: "Appeler le" })} ${title} ${resource.phone}`}
+            >
+              <Phone aria-hidden="true" size={18} />
+              {interfaceText[lang].call}{" "}
+              <span className="resource-card__phone">{resource.phone}</span>
             </a>
           </Button>
         ) : (
@@ -712,6 +957,16 @@ export function HelpPage({ lang }: { lang: Locale }) {
           fr: "Choisissez la ressource correspondant à votre besoin. Ce site ne transmet aucun signalement et ne reçoit ni témoignage ni message d’urgence.",
         })}
       />
+
+      <figure className="page-illustration help-illustration">
+        <img
+          src={helpIllustration}
+          alt={value(lang, {
+            ar: "رسم رمزي لسماعة هاتف وباب مفتوح يخرج منه الضوء: المساعدة في متناول اليد.",
+            fr: "Illustration symbolique : un combiné téléphonique et une porte ouverte d’où vient la lumière — l’aide est à portée de main.",
+          })}
+        />
+      </figure>
 
       <aside className="help-intro">
         <ShieldAlert aria-hidden="true" />
@@ -747,8 +1002,19 @@ export function HelpPage({ lang }: { lang: Locale }) {
       </section>
 
       {helpCategories.map((group) => (
-        <section className="help-group" key={group.key}>
-          <SectionHeading title={value(lang, group.title)} description={value(lang, group.description)} />
+        <section
+          className={`help-group help-group--${group.key}`}
+          key={group.key}
+        >
+          <p className="help-group__eyebrow">
+            {group.key === "danger"
+              ? value(lang, { ar: "أولًا", fr: "En premier" })
+              : value(lang, { ar: "حسب الحاجة", fr: "Selon le besoin" })}
+          </p>
+          <SectionHeading
+            title={value(lang, group.title)}
+            description={value(lang, group.description)}
+          />
           <div className="resource-grid">
             {group.resources.map((resource) => (
               <ResourceCard key={resource.title.fr} lang={lang} resource={resource} />

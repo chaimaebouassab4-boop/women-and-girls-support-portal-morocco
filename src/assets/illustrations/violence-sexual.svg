@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-labelledby="title desc">
+  <title id="title">A clear gap between two hands, with a checkmark for consent</title>
+  <desc id="desc">Two open hands face each other with a clear gap and a dashed boundary line between them; a turquoise checkmark above affirms that consent is a clear yes.</desc>
+  <rect width="600" height="600" rx="24" fill="#f5efed"/>
+
+  <!-- Soft halo behind the checkmark -->
+  <circle cx="300" cy="104" r="74" fill="#147987" opacity="0.10"/>
+  <!-- Checkmark badge -->
+  <circle cx="300" cy="104" r="50" fill="#147987"/>
+  <path d="M276 104 L 294 122 L 326 88" fill="none" stroke="#f5efed" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Dashed boundary line in the gap -->
+  <line x1="300" y1="200" x2="300" y2="440" stroke="#15394f" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 16"/>
+
+  <!-- Left hand -->
+  <g fill="#e9ab82">
+    <rect x="138" y="320" width="72" height="92" rx="28"/>
+    <rect x="143" y="252" width="15" height="78" rx="7.5"/>
+    <rect x="163" y="246" width="15" height="84" rx="7.5"/>
+    <rect x="183" y="250" width="15" height="80" rx="7.5"/>
+    <rect x="203" y="258" width="15" height="72" rx="7.5"/>
+    <rect x="200" y="336" width="17" height="56" rx="8.5" transform="rotate(28 208 364)"/>
+  </g>
+  <!-- Right hand -->
+  <g fill="#e9ab82">
+    <rect x="390" y="320" width="72" height="92" rx="28"/>
+    <rect x="394" y="252" width="15" height="78" rx="7.5"/>
+    <rect x="414" y="246" width="15" height="84" rx="7.5"/>
+    <rect x="434" y="250" width="15" height="80" rx="7.5"/>
+    <rect x="454" y="258" width="15" height="72" rx="7.5"/>
+    <rect x="383" y="336" width="17" height="56" rx="8.5" transform="rotate(-28 391 364)"/>
+  </g>
+
+  <!-- Ground shadows -->
+  <ellipse cx="174" cy="430" rx="55" ry="10" fill="#15394f" opacity="0.08"/>
+  <ellipse cx="426" cy="430" rx="55" ry="10" fill="#15394f" opacity="0.08"/>
+
+  <!-- Decorative dots -->
+  <g aria-hidden="true" fill="#147987">
+    <circle cx="90" cy="120" r="8"/>
+    <circle cx="510" cy="120" r="8"/>
+  </g>
+</svg>

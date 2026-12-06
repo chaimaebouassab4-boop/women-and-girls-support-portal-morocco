@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" role="img" aria-labelledby="title desc">
+  <title id="title">A woman holds a sealed document beside the scales of the law</title>
+  <desc id="desc">A calm woman holds a document with a seal at chest height, beside balanced scales — the law as protection.</desc>
+  <rect width="960" height="600" rx="24" fill="#f5efed"/>
+
+  <!-- Woman holding the document at chest height -->
+  <ellipse cx="290" cy="516" rx="80" ry="12" fill="#15394f" opacity="0.08"/>
+  <circle cx="290" cy="160" r="46" fill="#15394f"/>
+  <circle cx="290" cy="114" r="15" fill="#15394f"/>
+  <circle cx="290" cy="172" r="44" fill="#e9ab82"/>
+  <path d="M246 238 C 246 224 268 214 290 214 C 312 214 334 224 334 238 L 352 500 L 228 500 Z" fill="#147987"/>
+  <rect x="245" y="295" width="80" height="20" rx="10" fill="#e9ab82" transform="rotate(24 245 305)"/>
+  <rect x="330" y="330" width="80" height="20" rx="10" fill="#e9ab82" transform="rotate(10 330 340)"/>
+
+  <!-- Sealed document -->
+  <rect x="300" y="280" width="170" height="120" rx="10" fill="#ffffff" stroke="#15394f" stroke-width="4"/>
+  <path d="M320 312 H 450 M 320 336 H 450 M 320 360 H 410" stroke="#15394f" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="430" cy="388" r="20" fill="#e49a38"/>
+  <circle cx="430" cy="388" r="12" fill="none" stroke="#f5efed" stroke-width="4"/>
+
+  <!-- Scales of the law -->
+  <ellipse cx="680" cy="486" rx="90" ry="12" fill="#15394f" opacity="0.08"/>
+  <rect x="674" y="140" width="12" height="300" rx="6" fill="#15394f"/>
+  <circle cx="680" cy="128" r="12" fill="#15394f"/>
+  <rect x="560" y="146" width="240" height="12" rx="6" fill="#15394f"/>
+  <path d="M580 158 L 552 250 M 580 158 L 608 250" stroke="#15394f" stroke-width="5" stroke-linecap="round"/>
+  <path d="M546 250 A 34 34 0 0 0 614 250 Z" fill="#147987"/>
+  <path d="M780 158 L 752 250 M 780 158 L 808 250" stroke="#15394f" stroke-width="5" stroke-linecap="round"/>
+  <path d="M746 250 A 34 34 0 0 0 814 250 Z" fill="#147987"/>
+  <path d="M630 440 H 730 L 752 472 H 608 Z" fill="#15394f"/>
+
+  <!-- Decorative accents -->
+  <g aria-hidden="true" fill="#e49a38">
+    <circle cx="90" cy="110" r="9"/>
+    <circle cx="880" cy="110" r="9"/>
+  </g>
+  <path d="M880 480 h 34" stroke="#147987" stroke-width="8" stroke-linecap="round" aria-hidden="true"/>
+</svg>

@@ -187,10 +187,44 @@ export const homeContent = {
     {
       page: "help",
       title: { ar: "موارد المساعدة", fr: "Les ressources d’aide" },
-      detail: { ar: "موارد مرتبة حسب الحاجة.", fr: "Des ressources selon le besoin." },
+      detail: {
+        ar: "موارد مرتبة حسب الحاجة.",
+        fr: "Des ressources selon le besoin.",
+      },
     },
-  ] satisfies Array<{ page: PageKey; title: Record<Locale, string>; detail: Record<Locale, string> }>,
-  hackathonEyebrow: { ar: "من أجل وصول أسهل إلى الدعم", fr: "Pour un accès plus simple au soutien" },
+    {
+      page: "prevention",
+      title: { ar: "الوقاية والمواكبة", fr: "Prévention et accompagnement" },
+      detail: {
+        ar: "ثلاثة مستويات ومسار مواكبة.",
+        fr: "Trois niveaux et un parcours d’accompagnement.",
+      },
+    },
+    {
+      page: "hackathon",
+      title: { ar: "الهاكاثون", fr: "Hackathon" },
+      detail: {
+        ar: "فكرة رقمية تقرّب المعلومة.",
+        fr: "Une idée numérique pour rapprocher l’information.",
+      },
+    },
+    {
+      page: "about",
+      title: { ar: "من نحن", fr: "L’association" },
+      detail: {
+        ar: "رسالة الجمعية ومحاور عملها.",
+        fr: "Mission et axes de l’association.",
+      },
+    },
+  ] satisfies Array<{
+    page: PageKey;
+    title: Record<Locale, string>;
+    detail: Record<Locale, string>;
+  }>,
+  hackathonEyebrow: {
+    ar: "من أجل وصول أسهل إلى الدعم",
+    fr: "Pour un accès plus simple au soutien",
+  },
   hackathonTitle: {
     ar: "فكرة رقمية تفتح الطريق نحو المعلومة والإنصات.",
     fr: "Une idée numérique pour rapprocher l’information et l’écoute.",

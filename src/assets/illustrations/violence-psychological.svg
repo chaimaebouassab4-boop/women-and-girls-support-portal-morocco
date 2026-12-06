@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-labelledby="title desc">
+  <title id="title">A cracked speech bubble being repaired above a calm, steady line</title>
+  <desc id="desc">A speech bubble holds a crack that is being mended with a turquoise patch, settling into one calm straight line — words can heal.</desc>
+  <rect width="600" height="600" rx="24" fill="#f5efed"/>
+
+  <!-- Thought trail clearing toward the bubble -->
+  <g fill="#147987" opacity="0.35" aria-hidden="true">
+    <circle cx="96" cy="486" r="10"/>
+    <circle cx="140" cy="452" r="14"/>
+    <circle cx="190" cy="420" r="18"/>
+  </g>
+
+  <!-- Speech bubble -->
+  <path d="M150 110 H450 A40 40 0 0 1 490 150 V300 A40 40 0 0 1 450 340 H340 L290 404 V340 H150 A40 40 0 0 1 110 300 V150 A40 40 0 0 1 150 110 Z" fill="none" stroke="#147987" stroke-width="10" stroke-linejoin="round"/>
+
+  <!-- Crack, being repaired -->
+  <polyline points="210,160 258,208 226,244 286,296" fill="none" stroke="#15394f" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="222" y="210" width="76" height="30" rx="15" fill="#147987" transform="rotate(-28 260 225)"/>
+  <path d="M244 214 l 8 16 M 266 206 l 8 16" stroke="#f5efed" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Calm line the thoughts settle into -->
+  <path d="M190 318 H 410" stroke="#147987" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="432" cy="318" r="9" fill="#e49a38"/>
+
+  <!-- Decorative accents -->
+  <circle cx="520" cy="90" r="8" fill="#e49a38" aria-hidden="true"/>
+  <path d="M70 120 h 30" stroke="#15394f" stroke-width="8" stroke-linecap="round" aria-hidden="true"/>
+</svg>

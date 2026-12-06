@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" role="img" aria-labelledby="title desc">
+  <title id="title">Three ascending steps with a handrail and a young sprout</title>
+  <desc id="desc">Three steps rise with a steady handrail, and a green sprout grows from the top step — prevention as growth, one step at a time.</desc>
+  <rect width="960" height="600" rx="24" fill="#f5efed"/>
+
+  <!-- Sun -->
+  <circle cx="860" cy="100" r="28" fill="#e49a38" aria-hidden="true"/>
+  <g stroke="#e49a38" stroke-width="7" stroke-linecap="round" aria-hidden="true">
+    <path d="M860 56 V 42"/>
+    <path d="M860 144 V 158"/>
+    <path d="M816 100 H 802"/>
+    <path d="M904 100 H 918"/>
+  </g>
+
+  <!-- Three ascending steps -->
+  <rect x="110" y="440" width="220" height="80" rx="10" fill="#7a9a7e"/>
+  <rect x="330" y="350" width="220" height="170" rx="10" fill="#147987"/>
+  <rect x="550" y="260" width="220" height="260" rx="10" fill="#7a9a7e"/>
+  <ellipse cx="440" cy="528" rx="330" ry="10" fill="#15394f" opacity="0.06"/>
+
+  <!-- Handrail -->
+  <path d="M130 396 L 770 196" stroke="#15394f" stroke-width="9" stroke-linecap="round"/>
+  <path d="M200 374 V 440 M 420 305 V 350 M 640 237 V 260" stroke="#15394f" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- Woman climbing, hand on the rail -->
+  <circle cx="440" cy="294" r="28" fill="#15394f"/>
+  <circle cx="440" cy="300" r="24" fill="#e9ab82"/>
+  <path d="M418 350 L 422 322 Q 440 312 458 322 L 462 350 Z" fill="#f5efed"/>
+  <rect x="452" y="300" width="50" height="14" rx="7" fill="#e9ab82" transform="rotate(-30 452 307)"/>
+
+  <!-- Sprout growing from the top step -->
+  <path d="M660 260 C 660 220 660 200 660 176" fill="none" stroke="#147987" stroke-width="10" stroke-linecap="round"/>
+  <path d="M660 200 C 620 200 600 170 604 150 C 632 152 656 172 660 200 Z" fill="#7a9a7e"/>
+  <path d="M660 186 C 700 186 720 156 716 136 C 688 138 664 158 660 186 Z" fill="#7a9a7e"/>
+  <circle cx="660" cy="168" r="10" fill="#e49a38"/>
+
+  <!-- Decorative dots -->
+  <g aria-hidden="true" fill="#7a9a7e">
+    <circle cx="90" cy="120" r="8"/>
+    <circle cx="880" cy="420" r="8"/>
+  </g>
+</svg>
