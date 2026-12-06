@@ -38,7 +38,7 @@ import {
   type PageKey,
 } from "@/lib/site-content";
 import { reportingLinks, researchContent } from "@/lib/research-content";
-import solidarityPhoto from "@/assets/solidarity-support.png";
+import heroIllustration from "@/assets/hero-protection.png";
 import violenceIllustration from "@/assets/violence-awareness.svg";
 import violencePhysicalIllustration from "@/assets/illustrations/violence-physical.svg";
 import violencePsychologicalIllustration from "@/assets/illustrations/violence-psychological.svg";
@@ -252,10 +252,10 @@ export function HomePage({ lang }: { lang: Locale }) {
           <figure className="home-hero__scene">
             <img
               className="home-hero__image"
-              src={solidarityPhoto}
+              src={heroIllustration}
               alt={value(lang, {
-                ar: "نساء مغربيات يتحادثن في أجواء هادئة ومساندة.",
-                fr: "Des femmes marocaines échangent dans un cadre calme et solidaire.",
+                ar: "رسم لامرأة تحمي فتاة وترفع يدها لصد قبضة مهددة.",
+                fr: "Illustration d’une femme protégeant une fille face à un poing menaçant.",
               })}
               fetchPriority="high"
             />
