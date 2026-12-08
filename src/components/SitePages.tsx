@@ -38,6 +38,7 @@ import {
   type PageKey,
 } from "@/lib/site-content";
 import { reportingLinks, researchContent } from "@/lib/research-content";
+import { supportDirectory } from "@/lib/support-directory";
 import heroIllustration from "@/assets/hero-protection.png";
 import violenceIllustration from "@/assets/violence-awareness.svg";
 import violencePhysicalIllustration from "@/assets/illustrations/violence-physical.svg";
@@ -978,6 +979,23 @@ export function HelpPage({ lang }: { lang: Locale }) {
         </p>
       </aside>
 
+      <section className="content-section support-directory" aria-labelledby="support-directory-title">
+        <header className="section-heading">
+          <h2 id="support-directory-title">{value(lang, { ar: "دليل الجمعيات ومراكز الإنصات والمواكبة", fr: "Annuaire des associations et centres d’écoute" })}</h2>
+          <p>{value(lang, { ar: "ابحثي عن موارد قريبة منك حسب المدينة ونوع الدعم، أو اطلعي على الخدمات المخصصة للأطفال واللاجئين وطالبي اللجوء.", fr: "Cherchez des ressources près de chez vous selon la ville et le type de soutien, ou consultez les dispositifs destinés aux enfants, aux personnes réfugiées et aux demandeurs d’asile." })}</p>
+        </header>
+        <div className="resource-grid">
+          {supportDirectory.map((item) => (
+            <article className="resource-card" key={item.key}>
+              <h3>{value(lang, item.title)}</h3>
+              <p>{value(lang, item.detail)}</p>
+              <OfficialSource lang={lang} title={value(lang, { ar: "فتح المورد", fr: "Consulter la ressource" })} url={item.url[lang]} />
+            </article>
+          ))}
+        </div>
+        <p className="report-note">{value(lang, { ar: "قد تتغير الأرقام والخدمات وساعات الاستقبال؛ تحققي مباشرة من الجهة قبل التنقل. لا تعني الإحالة إلى هذه الموارد وجود شراكة مع الجمعية.", fr: "Les coordonnées, services et horaires peuvent changer : vérifiez-les auprès de la structure avant de vous déplacer. Ces liens n’indiquent pas un partenariat avec l’association." })}</p>
+      </section>
+
       <section className="content-section help-structures">
         <SectionHeading
           title={value(lang, { ar: "مؤسسات وموارد للتوجيه", fr: "Structures et dispositifs d’orientation" })}
@@ -1005,6 +1023,7 @@ export function HelpPage({ lang }: { lang: Locale }) {
         <section
           className={`help-group help-group--${group.key}`}
           key={group.key}
+          id={group.key === "danger" ? "emergency-resources" : undefined}
         >
           <p className="help-group__eyebrow">
             {group.key === "danger"

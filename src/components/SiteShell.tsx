@@ -12,6 +12,7 @@ import {
   type PagePath,
 } from "@/lib/site-content";
 import compactLogo from "@/assets/logo association.jpeg";
+import { AmanAssistant } from "@/components/AmanAssistant";
 
 type SiteShellProps = {
   active: PageKey;
@@ -149,6 +150,7 @@ export function SiteShell({ active, lang, path, children }: SiteShellProps) {
       </header>
 
       <main id="site-main">{children}</main>
+      <AmanAssistant key={lang} lang={lang} />
 
       <footer className="site-footer">
         <div className="site-footer__inner">

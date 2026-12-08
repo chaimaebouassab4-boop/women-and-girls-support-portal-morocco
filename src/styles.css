@@ -695,6 +695,47 @@
   margin-block-end: 2.5rem;
 }
 
+.aman-entry { margin-block: 2rem; }
+.aman-widget { position: fixed; z-index: 100; inset-inline-end: 1.25rem; bottom: 1.25rem; display: flex; flex-direction: column; align-items: flex-end; gap: 0.75rem; }
+.aman-widget__launcher { display: grid; place-items: center; width: 3.75rem; height: 3.75rem; border: 0; border-radius: 50%; background: #147987; color: #fff; box-shadow: 0 6px 20px #15394f55; cursor: pointer; }
+.aman-window { display: flex; flex-direction: column; width: min(380px, calc(100vw - 2rem)); height: min(610px, calc(100dvh - 7rem)); overflow: hidden; border: 1px solid #d5ddd9; border-radius: 1.1rem; background: #faf6ef; box-shadow: 0 12px 36px #15394f40; }
+.aman-widget__header { display: flex; align-items: center; gap: 0.75rem; padding: 1rem; background: #15394f; color: white; }
+.aman-widget__header div { flex: 1; } .aman-widget__header strong, .aman-widget__header small { display: block; } .aman-widget__header small { opacity: .85; }
+.aman-widget__header button { color: white; border: 0; cursor: pointer; }
+.aman-avatar { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: #147987; color: white; }
+.aman-widget__emergency { padding: .55rem 1rem; color: #8d3e28; font-size: .85rem; font-weight: 700; text-decoration: underline; }
+.aman-widget__conversation { flex: 1; min-height: 0; overflow-y: auto; padding: .8rem; display: flex; flex-direction: column; gap: .65rem; }
+.aman-bubble { max-width: 90%; margin: 0; padding: .75rem .9rem; border-radius: .85rem; line-height: 1.65; overflow-wrap: anywhere; font-size: .94rem; }
+.aman-bubble p { margin: 0; } .aman-bubble a { text-decoration: underline; font-weight: 700; }
+.aman-bubble--assistant { align-self: flex-start; background: white; color: #15394f; } .aman-bubble--user { align-self: flex-end; background: #147987; color: white; }
+.aman-widget__suggestions { display: flex; overflow-x: auto; gap: .4rem; padding: .5rem .75rem; }
+.aman-widget__suggestions button { flex: 0 0 auto; border: 1px solid #b6d8d5; border-radius: 2rem; background: white; color: #15394f; padding: .35rem .65rem; font-size: .78rem; cursor: pointer; }
+.aman-widget__form { display: flex; gap: .5rem; padding: .65rem .75rem; border-top: 1px solid #d5ddd9; background: #fff; }
+.aman-widget__form input { flex: 1; min-width: 0; border: 0; font-size: 1rem; color: #15394f; } .aman-widget__form button { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: .6rem; background: #147987; color: white; cursor: pointer; }
+.aman-widget__notice { margin: 0; padding: 0 .75rem .6rem; background: white; color: #4b626e; font-size: .72rem; }
+@media (max-width: 600px) { .aman-widget { inset-inline-end: .75rem; bottom: max(.75rem, env(safe-area-inset-bottom)); } .aman-window { height: min(570px, calc(100dvh - 6rem)); } }
+.aman-launch, .aman-emergency, .aman-form button, .aman-message form button {
+  border: 0; border-radius: 0.65rem; padding: 0.8rem 1rem; background: #147987; color: white; font-weight: 700; cursor: pointer;
+}
+.aman-panel { width: min(100%, 45rem); margin-block-start: 1rem; border: 1px solid var(--border); border-radius: 1rem; overflow: hidden; background: var(--card); box-shadow: 0 1rem 2rem -1.3rem var(--shadow-ink); }
+.aman-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 1.25rem; background: var(--brand-navy); color: white; }
+.aman-header h2, .aman-header p { margin: 0; color: white; }
+.aman-header p { font-size: 0.875rem; }
+.aman-header button { color: white; font-size: 1.75rem; cursor: pointer; }
+.aman-emergency { margin: 1rem 1.25rem 0; background: #963f2c; }
+.aman-body { padding: 1rem 1.25rem; }
+.aman-message { margin: 0 0 1rem; padding: 1rem; border-radius: 0.8rem; background: var(--muted); line-height: 1.8; }
+.aman-message p { margin: 0 0 0.7rem; }
+.aman-message a { color: var(--brand-navy); text-decoration: underline; font-weight: 700; }
+.aman-choices { display: grid; gap: 0.5rem; }
+.aman-choices button, .aman-reset { border: 1px solid var(--brand-turquoise); border-radius: 0.6rem; padding: 0.7rem 0.9rem; color: var(--brand-navy); background: var(--card); text-align: start; cursor: pointer; }
+.aman-form { padding: 0 1.25rem; }
+.aman-form label, .aman-message form label { display: block; margin-block-end: 0.4rem; font-size: 0.9rem; }
+.aman-form div { display: flex; gap: 0.5rem; }
+.aman-form input, .aman-message input { min-width: 0; flex: 1; border: 1px solid var(--border); border-radius: 0.5rem; padding: 0.7rem; background: var(--card); }
+.aman-message form button { margin: 0.4rem; }
+.aman-privacy { padding: 0 1.25rem 1rem; font-size: 0.85rem; color: var(--muted-foreground); }
+
 .page-heading h1 {
   font-size: clamp(1.85rem, 3.6vw, 3rem);
 }
